@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Giữa kỳ IT4172 — Xử lý tín hiệu (Bài 1 – Bài 9)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-mark mono">IT4172</div>
+        <div>
+          <h1 class="brand-title">Ôn tập Giữa kỳ Xử lý tín hiệu (Bài 1 – Bài 9)</h1>
+          <p class="brand-sub">Ngân hàng 500 câu · 3 dạng đề thi thật · Tái tạo sơ đồ · Cẩm nang PDF 8 trang</p>
+        </div>
+      </div>
+      <nav class="tab-nav" aria-label="Chế độ ôn tập">
+        <button type="button" class="tab-btn active" data-tab="exam">Thi thử bấm giờ</button>
+        <button type="button" class="tab-btn" data-tab="practice">Luyện từng bài &amp; Soi bẫy</button>
+        <button type="button" class="tab-btn" data-tab="guide">Cẩm nang Bài 1–9 &amp; Tải PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- TAB 1: THI THỬ BẤM GIỜ -->
+    <section id="tab-exam" class="tab-panel active">
+      <div id="exam-setup" class="panel">
+        <div class="setup-header">
+          <h2>Bộ sinh đề thi thử Giữa kỳ IT4172 (Phạm vi Bài 1 – Bài 9)</h2>
+          <p>
+            Ngân hàng gồm <strong>500 câu hỏi</strong> phủ hết Chương 1–2 (từ Bài 1 đến Bài 9), chia thành 3 dạng chuẩn đề thi:
+            <strong>300 Một đáp án</strong>, <strong>100 Nhiều đáp án</strong> và <strong>100 Điền số</strong>.
+          </p>
+        </div>
+
+        <div class="real-exam-builder">
+          <div class="builder-head">
+            <div>
+              <span class="tag tag-multi">Cấu trúc đề thi thật 45 phút</span>
+              <h3 style="margin:6px 0 4px; font-size:17px;">Sinh đề thi thật từ ngân hàng 500 câu (3 dạng bài)</h3>
+              <p style="margin:0; font-size:13.5px; color:var(--ink-muted);">
+                Phân tầng đều Bài 1–9 theo cơ cấu cố định: <strong>30–40 câu Một đáp án</strong> + <strong>9 câu Nhiều đáp án</strong> + <strong>1 câu Điền số</strong>. Mặc định cân bằng độ khó sát đề các năm trước (~75% Chuẩn/Vừa, ~25% Nâng cao) và hạn chế câu từ Lecture Note.
+              </p>
+            </div>
+            <button type="button" id="btn-start-real-exam" class="btn btn-primary" style="padding:11px 18px; font-size:14.5px;">
+              Sinh đề thi thật &amp; Bắt đầu
+            </button>
+          </div>
+          <div class="builder-controls">
+            <label>
+              Số lượng câu:
+              <select id="real-q-count">
+                <option value="40">40 câu (30 một ĐA · 9 nhiều ĐA · 1 điền số)</option>
+                <option value="45">45 câu (35 một ĐA · 9 nhiều ĐA · 1 điền số)</option>
+                <option value="50" selected>50 câu (40 một ĐA · 9 nhiều ĐA · 1 điền số)</option>
+                <option value="rand">Ngẫu nhiên 40–50 câu (30–40 một ĐA · 9 nhiều ĐA · 1 điền số)</option>
+              </select>
+            </label>
+            <label>
+              Thời gian làm bài:
+              <select id="real-duration">
+                <option value="45" selected>45 phút (Chuẩn đề thi thật)</option>
+                <option value="60">60 phút (Ôn tập thoải mái)</option>
+              </select>
+            </label>
+            <label>
+              Thứ tự câu hỏi:
+              <select id="real-order">
+                <option value="grouped" selected>Tách 3 phần (1 ĐA → Nhiều ĐA → Điền số)</option>
+                <option value="mixed">Trộn xen kẽ cả 3 dạng bài</option>
+              </select>
+            </label>
+            <label>
+              Độ khó đề thi:
+              <select id="real-difficulty">
+                <option value="standard_exam" selected>Chuẩn đề các năm trước (~75% Vừa · ~25% Khó · Ít Lecture Note)</option>
+                <option value="easy_review">Ôn chắc nền tảng (~90% Cơ bản/Vừa · ~10% Khó)</option>
+                <option value="challenge">Thử thách nâng cao (~50% Vừa · ~50% Khó)</option>
+              </select>
+            </label>
+            <label>
+              Nguồn chọn câu:
+              <select id="real-pick-policy">
+                <option value="unseen_first" selected>Ưu tiên câu chưa làm trước</option>
+                <option value="wrong_first">Làm lại câu đã làm sai trước (+ bù câu chưa làm)</option>
+                <option value="only_wrong">Chỉ làm lại các câu đã làm sai</option>
+                <option value="random_all">Ngẫu nhiên toàn ngân hàng</option>
+              </select>
+            </label>
+          </div>
+          <div id="real-builder-status" class="builder-status"></div>
+          <div id="real-builder-notice" class="builder-notice hidden"></div>
+        </div>
+
+        <div class="mode-grid">
+          <div class="mode-card">
+            <div>
+              <div class="mode-meta">30 câu · 45 phút · Nhập đáp án số</div>
+              <h3>Đề luyện Điền đáp án số</h3>
+              <p class="mode-desc">
+                Rút ngẫu nhiên 30 câu từ 100 câu điền số ngắn (rải đều Bài 1–9), hỗ trợ nhập dấu chấm, dấu phẩy hoặc phân số như 7/2.
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary" data-start-exam="numeric">Làm đề Điền số (30 câu)</button>
+          </div>
+
+          <div class="mode-card">
+            <div>
+              <div class="mode-meta">30 câu · 45 phút · 5 lựa chọn A–E</div>
+              <h3>Đề Nhiều đáp án (100 câu)</h3>
+              <p class="mode-desc">
+                Tổng hợp 30 câu trắc nghiệm chọn nhiều đáp án đúng (từ ngân hàng 100 câu Multiple Choice Bài 1–9), soi sâu bản chất và bẫy kết hợp.
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary" data-start-exam="multi">Làm đề Nhiều đáp án (30 câu)</button>
+          </div>
+
+          <div class="mode-card">
+            <div>
+              <div class="mode-meta">30 câu · 40 phút · 10 Dễ + 10 Vừa + 10 Khó</div>
+              <h3>Đề chuyên sâu Đồ thị &amp; Sơ đồ</h3>
+              <p class="mode-desc">
+                Tổng hợp 30 câu hỏi đồ thị phân bổ đều 3 mức Dễ – Vừa – Khó (đọc mẫu $x(n)$, lấy mẫu, sơ đồ khối, phổ và đáp ứng tần số).
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary" data-start-exam="graph">Làm đề Đồ thị (30 câu)</button>
+          </div>
+
+          <div class="mode-card">
+            <div>
+              <div class="mode-meta">40 câu · 45 phút · 30 một ĐA + 9 nhiều ĐA + 1 điền số</div>
+              <h3>Đề thử thách Khó &amp; Bẫy</h3>
+              <p class="mode-desc">
+                Tập trung 40 câu mức độ nâng cao từ cả 3 dạng (gập phổ sin, DF-II, 3 điều kiện Dirichlet, $S_{xx}(\omega)$, DFT/FFT và pha tuyến tính).
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary" data-start-exam="hard">Làm đề Khó &amp; Bẫy (40 câu)</button>
+          </div>
+
+          <div class="mode-card">
+            <div>
+              <div class="mode-meta">30 câu · 45 phút · 12 thường + 18 đồ thị (4:6)</div>
+              <h3>Đề thi Bộ 120 câu mới</h3>
+              <p class="mode-desc">
+                Rút ngẫu nhiên 30 câu rải đều Bài 1–9 từ bộ 120 câu phát triển mới theo chuẩn tỷ lệ 40% thường và 60% đồ thị SVG.
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary" data-start-exam="ext30">Làm đề 30 câu mới</button>
+          </div>
+
+          <div class="mode-card">
+            <div>
+              <div class="mode-meta">500 câu · 300 phút · Toàn ngân hàng</div>
+              <h3>Làm trọn bộ 500 câu</h3>
+              <p class="mode-desc">
+                Tổng kiểm tra toàn bộ 500 câu hỏi (300 Một đáp án + 100 Nhiều đáp án + 100 Điền đáp án số) từ Bài 1 đến Bài 9.
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary" data-start-exam="full">Làm toàn bộ 500 câu</button>
+          </div>
+        </div>
+
+        <div id="home-stats" class="stats-strip"></div>
+      </div>
+
+      <div id="exam-active" class="hidden">
+        <div class="exam-topbar">
+          <div class="progress-wrap">
+            <div class="progress-text">
+              <span id="exam-mode-label">Đề chuẩn Giữa kỳ</span>
+              <span id="exam-progress-count" class="mono">0/30 câu đã chọn</span>
+            </div>
+            <div class="progress-bar"><div id="exam-progress-fill" class="progress-fill"></div></div>
+          </div>
+          <div id="exam-timer" class="timer-box">45:00</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="btn-quit-exam" class="btn">Thoát đề</button>
+            <button type="button" id="btn-submit-exam" class="btn btn-primary">Nộp bài &amp; Chấm điểm</button>
+          </div>
+        </div>
+
+        <div class="exam-grid">
+          <div id="exam-question-card" class="panel"></div>
+          <aside class="panel nav-panel">
+            <h3>Danh sách câu hỏi</h3>
+            <div id="exam-nav-grid" class="nav-grid"></div>
+            <div class="nav-legend">
+              <span>• Ô xanh: Đã chọn đáp án</span>
+              <span>• Chấm cam: Đã đánh dấu xem lại</span>
+              <span>• Phím tắt: 1–4 (chọn), ←/→ (chuyển câu)</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div id="exam-results" class="panel hidden"></div>
+    </section>
+
+    <!-- TAB 2: LUYỆN TỪNG BÀI & SOI BẪY -->
+    <section id="tab-practice" class="tab-panel">
+      <div class="panel filter-bar">
+        <div class="filter-controls">
+          <label>
+            Bài học:
+            <select id="filter-lesson">
+              <option value="all">Tất cả (Bài 1 – Bài 9)</option>
+              <option value="1">Bài 1: Khái niệm cơ bản</option>
+              <option value="2">Bài 2: Lấy mẫu &amp; Lượng tử</option>
+              <option value="3">Bài 3: Tín hiệu rời rạc</option>
+              <option value="4">Bài 4: Hệ thống LTI &amp; Tổng chập</option>
+              <option value="5">Bài 5: Nhân quả &amp; Ổn định</option>
+              <option value="6">Bài 6: Thực hiện hệ thống (D)</option>
+              <option value="7">Bài 7: Phổ liên tục</option>
+              <option value="8">Bài 8: DTFT, DFT &amp; FFT</option>
+              <option value="9">Bài 9: Đáp ứng tần số H(ω)</option>
+            </select>
+          </label>
+          <label>
+            Mức độ:
+            <select id="filter-diff">
+              <option value="all">Tất cả</option>
+              <option value="de">Đồ thị · Dễ</option>
+              <option value="vua">Đồ thị · Vừa</option>
+              <option value="kho">Đồ thị · Khó</option>
+              <option value="chuan">Chuẩn đề thi</option>
+              <option value="nang_cao">Khó &amp; Bẫy</option>
+            </select>
+          </label>
+          <label>
+            Loại câu:
+            <select id="filter-kind">
+              <option value="all">Tất cả (500 câu)</option>
+              <option value="single_all">Một đáp án đúng (300 câu)</option>
+              <option value="multi_choice">Nhiều đáp án đúng · Multiple Choice (100 câu)</option>
+              <option value="numeric_100">Điền đáp án ngắn dạng số (100 câu)</option>
+              <option value="textbook_70">70 câu chuẩn Giáo trình (S001–S070)</option>
+              <option value="extended_120">Bộ 120 câu mới (N001–N120)</option>
+              <option value="graph_new">Bộ 45 câu Đồ thị chuyên sâu (G01–G45)</option>
+              <option value="orig_65">65 câu gốc ban đầu (Q01–Q65)</option>
+              <option value="diagram">Tất cả câu có hình vẽ / sơ đồ</option>
+              <option value="wrong">Câu đã làm sai</option>
+            </select>
+          </label>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <span id="practice-count" class="mono" style="font-size:13px; color:var(--ink-muted);">500 câu</span>
+          <button type="button" id="btn-reset-practice" class="btn">Đặt lại tiến độ</button>
+        </div>
+      </div>
+
+      <div id="practice-list" class="practice-list"></div>
+    </section>
+
+    <!-- TAB 3: CẨM NANG BÀI 1-9 & TẢI PDF -->
+    <section id="tab-guide" class="tab-panel">
+      <div class="panel guide-toolbar">
+        <div>
+          <h2 style="margin:0 0 4px; font-size:18px;">Cẩm nang Tổng hợp Kiến thức Trọng tâm (Bài 1 – Bài 9)</h2>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-muted);">
+            Biên soạn từ 9 bài slide gốc kết hợp đối chiếu trực tiếp bẫy từ các đề thi Giữa kỳ &amp; Quá trình 20211–20241.
+          </p>
+        </div>
+        <div class="guide-actions">
+          <button type="button" id="btn-view-web" class="btn btn-primary">Xem trên Web</button>
+          <button type="button" id="btn-view-pdf" class="btn">Xem PDF nhúng</button>
+          <a class="btn btn-amber" href="./On_Tap_Giua_Ky_IT4172_Bai_1_den_9.pdf" download="On_Tap_Giua_Ky_IT4172_Bai_1_den_9.pdf">Tải file PDF (8 trang)</a>
+          <a class="btn" href="./On_Tap_Giua_Ky_IT4172_Bai_1_den_9.pdf" target="_blank" rel="noopener">Mở PDF tab mới</a>
+        </div>
+      </div>
+
+      <div id="guide-web-view" class="guide-grid"></div>
+      <div id="guide-pdf-view" class="pdf-frame-wrap hidden">
+        <iframe class="pdf-frame" src="./On_Tap_Giua_Ky_IT4172_Bai_1_den_9.pdf" title="Tài liệu PDF ôn tập giữa kỳ IT4172"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="./diagrams.js"></script>
+  <script src="./questions.js"></script>
+  <script src="./graph_questions.js"></script>
+  <script src="./extended_questions.js"></script>
+  <script src="./multi_choice_questions.js"></script>
+  <script src="./multi_choice_extra.js"></script>
+  <script src="./textbook_single_questions.js"></script>
+  <script src="./numeric_questions.js"></script>
+  <script src="./study_guide_data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
